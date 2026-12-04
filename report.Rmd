@@ -1,0 +1,95 @@
+<font face="lato" size="3"> 
+
+### **REPORT SUMMARY**
+
+- **Input folder:** /media/jpanadero/Iomega_HDD/PARKINSON_DATA/parkinson_dataset/
+- **Output folder:** parkinson_results/
+- **Sequencing technology:** paired-end
+- **Database used:** 
+- **Taxonomic level:** genus
+- **Number of samples:** 256
+
+&nbsp;
+
+### **MERGED COUNTS FILE**
+
+The following table contains the merged counts:
+
+``` {r merged_counts, echo=FALSE}
+library(DT)
+merged_counts <- read.table("merged_counts.tsv", header=TRUE, sep="\t", check.names=FALSE)
+datatable(data = merged_counts,
+          filter="bottom",
+          class = 'cell-border stripe',
+          width = '110%',
+          options = list(pageLength = 10, scrollX = TRUE),
+          caption = "Merged counts file")
+```
+
+&nbsp;
+
+### **RELATIVE ABUNDANCE PLOTS**
+
+```{r relative_abundance, echo=FALSE}
+library(DT)
+relative_abundance <- read.table("STATS/resultados/abundancia_relativa_por_grupo.csv", header=TRUE, sep=",", check.names=FALSE)
+datatable(data = relative_abundance,
+          filter="bottom",
+          class = 'cell-border stripe',
+          width = '110%',
+          options = list(pageLength = 10, scrollX = TRUE),
+          caption = "relative abundance by group")
+```
+
+&nbsp;
+
+[![](STATS/imagenes/abundancia_relativa_generos_significativos.png)](STATS/imagenes/abundancia_relativa_generos_significativos.png)
+
+---
+
+### **DIVERSITY PLOTS**
+
+```{r diversity, echo=FALSE}
+library(DT)
+diversity <- read.table("STATS/resultados/indices_diversidad_alfa.csv", header=TRUE, sep=",", check.names=FALSE)
+datatable(data = diversity,
+          filter="bottom",
+          class = 'cell-border stripe',
+          width = '110%',
+          options = list(pageLength = 10, scrollX = TRUE),
+          caption = "alpha diversity indices")
+```
+
+
+[![](STATS/imagenes/diversidad_alfa.png)](STATS/imagenes/diversidad_alfa.png)
+
+---
+
+### **FINAL TABLE ROBUST RESULTS**
+
+```{r robust_results, echo=FALSE}
+library(DT)
+robust_results <- read.table("STATS/resultados/tabla_final_generos_robustos.csv", header=TRUE, sep=",", check.names=FALSE)
+datatable(data = robust_results,
+          filter="bottom",
+          class = 'cell-border stripe',
+          width = '110%',
+          options = list(pageLength = 10, scrollX = TRUE),
+          caption = "robust results table")
+```
+
+&nbsp;
+
+### **FOREST PLOTS**
+[![](STATS/imagenes/forest_plot_diferencial.png)](STATS/imagenes/forest_plot_diferencial.png)
+
+---
+
+### **HEATMAP PLOTS**
+
+[![](STATS/imagenes/heatmap_generos_significativos.png)](STATS/imagenes/heatmap_generos_significativos.png)
+
+---
+
+</font>
+
